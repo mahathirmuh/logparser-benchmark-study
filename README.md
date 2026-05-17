@@ -1,6 +1,6 @@
 # Logparser Benchmark Study
 
-> Studi komparatif **17 algoritma log parsing** pada toolkit [logpai/logparser](https://github.com/logpai/logparser) — benchmark akurasi, efisiensi, dan kualitas template pada **16 dataset loghub_2k**.
+> Studi komparatif **17 algoritma log parsing** pada toolkit [logpai/logparser](https://github.com/logpai/logparser) — benchmark akurasi, efisiensi, dan kualitas template pada **16 dataset `loghub_2k_corrected`**.
 
 ![Status](https://img.shields.io/badge/status-in--progress-yellow)
 ![Python](https://img.shields.io/badge/python-3.10-blue)
@@ -49,7 +49,7 @@ Repo ini mendokumentasikan **studi komparatif** untuk menjawab:
 
 HDFS, Hadoop, Spark, Zookeeper, BGL, HPC, Thunderbird, Windows, Linux, Android, HealthApp, Apache, Proxifier, OpenSSH, OpenStack, Mac.
 
-Sumber: [loghub_2k](https://github.com/logpai/logparser/tree/main/data) (2.000 baris/sistem) + [Loghub v8 full-scale (Zenodo 8196385)](https://zenodo.org/records/8196385) untuk uji skalabilitas.
+Sumber: [`loghub_2k_corrected`](https://github.com/logpai/logparser/tree/main/data/loghub_2k_corrected) (primary, ground-truth dikoreksi, 2.000 baris/sistem) + [Loghub v8 full-scale (Zenodo 8196385)](https://zenodo.org/records/8196385) untuk uji skalabilitas.
 
 ---
 

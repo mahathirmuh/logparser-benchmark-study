@@ -25,7 +25,7 @@ Melakukan studi komparatif terhadap algoritma-algoritma log parsing pada toolkit
 
 | ID | Requirement | Prioritas |
 |----|-------------|-----------|
-| FR-01 | Menjalankan minimal **8 parser inti** pada 16 dataset loghub_2k | Wajib |
+| FR-01 | Menjalankan minimal **8 parser inti** pada 16 dataset `loghub_2k_corrected` | Wajib |
 | FR-02 | Mengukur GA dan PA untuk setiap kombinasi parser × dataset | Wajib |
 | FR-03 | Melakukan hyperparameter sensitivity analysis pada Drain & Brain | Wajib |
 | FR-04 | Uji skalabilitas pada volume 2K → 500K baris untuk parser terpilih | Wajib |
@@ -69,8 +69,11 @@ scikit-posthocs    # untuk CD diagram (opsional)
 
 | Dataset | Volume | Sumber | Status |
 |---------|--------|--------|--------|
-| loghub_2k (16 sistem) | 2K baris × 16 | [repo logparser/data](https://github.com/logpai/logparser/tree/main/data) | Wajib |
-| loghub full-scale (HDFS, Linux, dll) | 10K–10M baris | [Zenodo 8196385 — Loghub v8](https://zenodo.org/records/8196385) | Wajib (untuk FR-04) |
+| **loghub_2k_corrected** (16 sistem) | 2K baris × 16 | [repo logparser/data/loghub_2k_corrected](https://github.com/logpai/logparser/tree/main/data/loghub_2k_corrected) | **Primary** — ground-truth yang sudah dikoreksi |
+| loghub_2k (original) | 2K baris × 16 | [repo logparser/data/loghub_2k](https://github.com/logpai/logparser/tree/main/data/loghub_2k) | Opsional — untuk validasi vs paper ICSE 2019 |
+| loghub full-scale (HDFS, Linux, dll) | 10K–10M baris | [Zenodo 8196385 — Loghub v8](https://zenodo.org/records/8196385) | Wajib (untuk FR-04 skalabilitas) |
+
+> 💡 **Pilihan dataset:** Kita pakai `loghub_2k_corrected` (bukan original `loghub_2k`) sebagai primary karena versi ini memperbaiki beberapa ground-truth template yang salah di versi original. Hasil GA/PA jadi lebih akurat. Folder `loghub_2k_corrected` baru ditambahkan ke repo logparser dan belum disebut di paper ICSE 2019 atau dokumen tugas asli.
 
 ### 2.4 Scope Parser
 
@@ -110,7 +113,7 @@ Pekan 4: Downstream & Report    ░░░░░░░░░░░░████
 | Setup repo Git + struktur folder | Repo dengan `data/`, `results/`, `scripts/`, `notebooks/` | 0.5 hari |
 | Jalankan `demo.py` untuk 4 parser (Drain, IPLoM, Spell, Logram) | Notebook eksplorasi I/O | 1 hari |
 | Pelajari format output `*_templates.csv` dan `*_structured.csv` | Catatan ringkas + contoh anotasi | 0.5 hari |
-| Baseline Drain pada 16 dataset loghub_2k | `results/week1_baseline_drain.csv` | 1 hari |
+| Baseline Drain pada 16 dataset `loghub_2k_corrected` | `results/week1_baseline_drain.csv` | 1 hari |
 | Dokumentasi environment (Python, OS, hardware) | `docs/environment.md` | 0.5 hari |
 
 **Deliverable Pekan 1:**
@@ -235,7 +238,7 @@ Bandingkan: jumlah anomali terdeteksi + precision/recall (jika ground truth ters
 ## 4. Variabel Eksperimen (Ringkasan)
 
 ### 4.1 Variabel Tetap
-- Dataset: loghub_2k 16 sistem (2.000 baris/sistem)
+- Dataset: `loghub_2k_corrected` 16 sistem (2.000 baris/sistem)
 - Preprocessing: default per-parser config (regex IP, angka, path)
 - Seed: 42, replikasi 3×
 - Environment: Colab CPU runtime, RAM 12 GB
@@ -309,7 +312,8 @@ KBJFPv2/
 ├── PROJECT_PLAN.md              # dokumen ini
 ├── requirements.txt
 ├── data/
-│   ├── loghub_2k/              # 16 dataset, 2K baris
+│   ├── loghub_2k_corrected/    # 16 dataset (primary, ground-truth dikoreksi)
+│   ├── loghub_2k/              # 16 dataset original (validasi vs ICSE 2019)
 │   └── loghub_full/            # dataset skalabilitas (gitignore)
 ├── scripts/
 │   ├── run_benchmark.py        # runner utama
@@ -359,7 +363,8 @@ Project dianggap **berhasil** jika:
 - [logpai/logparser](https://github.com/logpai/logparser)
 
 **Dataset**
-- [loghub_2k](https://github.com/logpai/logparser/tree/main/data) — dalam repo logparser (2K baris × 16 sistem)
+- [loghub_2k_corrected](https://github.com/logpai/logparser/tree/main/data/loghub_2k_corrected) — **primary**, ground-truth template yang sudah dikoreksi (2K baris × 16 sistem)
+- [loghub_2k](https://github.com/logpai/logparser/tree/main/data/loghub_2k) — original, untuk validasi terhadap paper ICSE 2019
 - [Loghub v8 — full-scale (Zenodo 8196385)](https://zenodo.org/records/8196385) — 10K–10M baris untuk uji skalabilitas
 
 > 📝 **Catatan:** Dokumen tugas asli (`.docx`) menyebut Zenodo URL `15493424`, namun URL tersebut sebenarnya merujuk ke dataset _forensic timeline (Plaso)_ yang tidak terkait dengan log parsing. Loghub yang benar ada di Zenodo `8196385`. Konfirmasi ke dosen/asisten jika ragu.

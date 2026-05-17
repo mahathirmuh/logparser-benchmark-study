@@ -77,7 +77,7 @@ nltk.download('punkt')
 ```python
 from logparser.Drain import LogParser
 
-input_dir  = 'logparser/data/loghub_2k/HDFS/'
+input_dir  = 'logparser/data/loghub_2k_corrected/HDFS/'
 output_dir = 'results_demo/'
 log_file   = 'HDFS_2k.log'
 log_format = '<Date> <Time> <Pid> <Level> <Component>: <Content>'
@@ -180,7 +180,7 @@ from logparser.Drain import LogParser
 
 parser = LogParser(
     log_format='<Date> <Time> <Pid> <Level> <Component>: <Content>',
-    indir='logparser/data/loghub_2k/HDFS/',
+    indir='logparser/data/loghub_2k_corrected/HDFS/',
     outdir='results_demo/',
     depth=4, st=0.5
 )
@@ -255,7 +255,7 @@ Jumlah template Drain pada HDFS_2k seharusnya **~14** (sesuai README logparser).
 from logparser.utils import evaluator
 
 GA = evaluator.evaluate(
-    groundtruth='logparser/data/loghub_2k/HDFS/HDFS_2k.log_structured.csv',
+    groundtruth='logparser/data/loghub_2k_corrected/HDFS/HDFS_2k.log_structured_corrected.csv',
     parsedresult='results_demo/HDFS_2k.log_structured.csv'
 )
 print(f"GA = {GA}")   # Drain pada HDFS biasanya ~0.998
@@ -267,7 +267,20 @@ print(f"GA = {GA}")   # Drain pada HDFS biasanya ~0.998
 
 ### Loghub_2k (Wajib — sudah ter-clone)
 
-Sudah tersedia di `logparser/data/loghub_2k/` setelah `git clone`. Berisi 16 sistem × 2.000 baris.
+Sudah tersedia setelah `git clone https://github.com/logpai/logparser.git`. Repo logparser punya **2 versi loghub_2k**:
+
+| Folder | Penjelasan | Pakai Kapan |
+|--------|------------|-------------|
+| `logparser/data/loghub_2k_corrected/` | **Primary** — ground-truth template sudah dikoreksi | Default untuk semua benchmark |
+| `logparser/data/loghub_2k/` | Original — sesuai paper ICSE 2019 | Hanya untuk validasi hasil vs paper |
+
+Keduanya berisi 16 sistem × 2.000 baris. Kita pakai `loghub_2k_corrected` sebagai primary karena hasil GA/PA lebih akurat.
+
+> ⚠️ **Format file ground-truth berbeda:**
+> - Original: `<system>_2k.log_structured.csv`
+> - Corrected: `<system>_2k.log_structured_corrected.csv`
+>
+> Pastikan path benar saat memanggil `evaluator.evaluate()`.
 
 ### Loghub Full-Scale (untuk uji skalabilitas Pekan 3)
 
@@ -304,14 +317,14 @@ Atau buka manual: <https://zenodo.org/records/8196385> → download dataset yang
 
 Untuk Pekan 3 minimal download: `HDFS_v1.zip` + `Linux.tar.gz` (~187 MB total).
 
-**Opsi 2 — Resampling dari loghub_2k:**
+**Opsi 2 — Resampling dari loghub_2k_corrected:**
 
 Untuk uji skalabilitas cepat tanpa download besar:
 ```python
 import pandas as pd, os
 
 # Replikasi dataset 2K menjadi 10K, 50K, 100K dengan random sampling-with-replacement
-src = open('logparser/data/loghub_2k/HDFS/HDFS_2k.log').readlines()
+src = open('logparser/data/loghub_2k_corrected/HDFS/HDFS_2k.log').readlines()
 for n in [10_000, 50_000, 100_000]:
     import random
     sample = [random.choice(src) for _ in range(n)]
@@ -374,7 +387,8 @@ for dataset in DATASETS:
 KBJFPv2/
 ├── .venv/                       # virtual env (gitignore)
 ├── logparser/                   # clone dari github (gitignore atau submodule)
-│   ├── data/loghub_2k/         # 16 dataset siap pakai
+│   ├── data/loghub_2k/             # original (validasi vs ICSE 2019)
+│   ├── data/loghub_2k_corrected/   # primary — ground-truth dikoreksi
 │   └── logparser/              # source 17 parser
 ├── data/
 │   ├── loghub_full/            # download dari Zenodo (gitignore)
