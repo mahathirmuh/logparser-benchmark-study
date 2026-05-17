@@ -70,7 +70,7 @@ scikit-posthocs    # untuk CD diagram (opsional)
 | Dataset | Volume | Sumber | Status |
 |---------|--------|--------|--------|
 | loghub_2k (16 sistem) | 2K baris × 16 | [repo logparser/data](https://github.com/logpai/logparser/tree/main/data) | Wajib |
-| loghub full-scale (HDFS, Linux) | 10K–500K baris | [Zenodo 15493424](https://zenodo.org/records/15493424) | Wajib (untuk FR-04) |
+| loghub full-scale (HDFS, Linux, dll) | 10K–10M baris | [Zenodo 8196385 — Loghub v8](https://zenodo.org/records/8196385) | Wajib (untuk FR-04) |
 
 ### 2.4 Scope Parser
 
@@ -357,7 +357,12 @@ Project dianggap **berhasil** jika:
 
 **Repository Utama**
 - [logpai/logparser](https://github.com/logpai/logparser)
-- Dataset: [loghub_2k](https://github.com/logpai/logparser/tree/main/data) dan [Zenodo 15493424](https://zenodo.org/records/15493424)
+
+**Dataset**
+- [loghub_2k](https://github.com/logpai/logparser/tree/main/data) — dalam repo logparser (2K baris × 16 sistem)
+- [Loghub v8 — full-scale (Zenodo 8196385)](https://zenodo.org/records/8196385) — 10K–10M baris untuk uji skalabilitas
+
+> 📝 **Catatan:** Dokumen tugas asli (`.docx`) menyebut Zenodo URL `15493424`, namun URL tersebut sebenarnya merujuk ke dataset _forensic timeline (Plaso)_ yang tidak terkait dengan log parsing. Loghub yang benar ada di Zenodo `8196385`. Konfirmasi ke dosen/asisten jika ragu.
 
 **Paper**
 - Zhu et al. *Tools and Benchmarks for Automated Log Parsing.* ICSE 2019. [arXiv](https://arxiv.org/pdf/1811.03509.pdf)

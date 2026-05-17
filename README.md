@@ -49,7 +49,7 @@ Repo ini mendokumentasikan **studi komparatif** untuk menjawab:
 
 HDFS, Hadoop, Spark, Zookeeper, BGL, HPC, Thunderbird, Windows, Linux, Android, HealthApp, Apache, Proxifier, OpenSSH, OpenStack, Mac.
 
-Sumber: [loghub_2k](https://github.com/logpai/logparser/tree/main/data) (2.000 baris/sistem) + [loghub full-scale](https://zenodo.org/records/15493424) untuk uji skalabilitas.
+Sumber: [loghub_2k](https://github.com/logpai/logparser/tree/main/data) (2.000 baris/sistem) + [Loghub v8 full-scale (Zenodo 8196385)](https://zenodo.org/records/8196385) untuk uji skalabilitas.
 
 ---
 

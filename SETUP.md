@@ -271,20 +271,38 @@ Sudah tersedia di `logparser/data/loghub_2k/` setelah `git clone`. Berisi 16 sis
 
 ### Loghub Full-Scale (untuk uji skalabilitas Pekan 3)
 
-**Opsi 1 — Zenodo (rekomendasi):**
+> ⚠️ **Catatan:** Dokumen tugas asli (`.docx`) menyebut Zenodo URL `15493424`, tapi URL itu sebenarnya forensic timeline (Plaso), bukan loghub. Loghub yang benar ada di Zenodo `8196385` (Loghub v8, Juli 2023).
+
+**Opsi 1 — Zenodo Loghub v8 (rekomendasi):**
 
 ```python
 # Di Python / Colab
 import urllib.request, zipfile, os
 
-ZENODO_URL = "https://zenodo.org/records/15493424/files/HDFS_v1.zip"
+ZENODO_URL = "https://zenodo.org/records/8196385/files/HDFS_v1.zip"
 urllib.request.urlretrieve(ZENODO_URL, "HDFS_full.zip")
 
 with zipfile.ZipFile("HDFS_full.zip") as z:
     z.extractall("data/loghub_full/HDFS/")
 ```
 
-Atau buka manual: <https://zenodo.org/records/15493424> → download dataset yang dibutuhkan (HDFS, Linux minimal).
+Atau buka manual: <https://zenodo.org/records/8196385> → download dataset yang dibutuhkan. Tersedia 19 file:
+
+| Sistem | File | Ukuran |
+|--------|------|--------|
+| HDFS_v1 | `HDFS_v1.zip` | 186 MB |
+| HDFS_v2 | `HDFS_v2.zip` | 824 MB |
+| Linux | `Linux.tar.gz` | 232 KB |
+| Apache | `Apache.tar.gz` | 263 KB |
+| BGL | `BGL.zip` | 57 MB |
+| Hadoop | `Hadoop.zip` | 3.4 MB |
+| Spark | `Spark.tar.gz` | 184 MB |
+| Thunderbird | `Thunderbird.tar.gz` | 2.0 GB |
+| Windows | `Windows.tar.gz` | 1.7 GB |
+| Android_v2 | `Android_v2.zip` | 445 MB |
+| _dan 9 file lainnya_ | | |
+
+Untuk Pekan 3 minimal download: `HDFS_v1.zip` + `Linux.tar.gz` (~187 MB total).
 
 **Opsi 2 — Resampling dari loghub_2k:**
 
